@@ -18,6 +18,8 @@ export default function PerfilPage() {
     queryFn: () => apiClient.get<{ version: string }>("/version"),
     staleTime: 5 * 60_000,
     retry: false,
+    // Al cerrar sesión se vacía la caché con Perfil aún montado: sin usuario no se pide
+    enabled: !!user,
   });
   const servidor = versionServidor?.version ?? "anterior a 1.0.20";
   const versionesDistintas = !cargandoVersion && servidor !== APP_VERSION;
@@ -57,7 +59,7 @@ export default function PerfilPage() {
           {user?.trabajadorId && (
             <DataRow label="ID operario" value={String(user.trabajadorId)} mono />
           )}
-          <DataRow label="Rol" value={user?.rol ?? "—"} />
+          <DataRow label="Rol" value={user?.rol === "ROLE_CAMPO" ? "Operario" : user?.rol ?? "—"} />
         </div>
 
         {/* ── Logout ──────────────────────────────────────────── */}
